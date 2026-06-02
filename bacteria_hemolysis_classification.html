@@ -1,0 +1,463 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:16px 0}
+.tab-group{display:flex;gap:8px;margin-bottom:20px;border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.tab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;user-select:none}
+.tab:hover{color:var(--color-text-primary)}
+.tab.active{color:var(--color-text-primary);border-bottom-color:var(--color-text-primary)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.bacteria-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.bacteria-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:all .2s}
+.bacteria-card:hover{border-color:var(--color-border-secondary);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.bacteria-card-head{padding:12px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.bacteria-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.bacteria-gram{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+.bacteria-body{padding:12px 14px;font-size:12px;line-height:1.6;color:var(--color-text-secondary)}
+.bacteria-property{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.property-key{font-weight:500;color:var(--color-text-primary);min-width:60px;flex-shrink:0}
+.property-val{color:var(--color-text-secondary)}
+.clinical-note{background:var(--color-background-tertiary);border-left:2px solid var(--color-border-secondary);padding:8px 10px;border-radius:4px;margin-top:8px;font-size:11px;line-height:1.5;color:var(--color-text-secondary)}
+.icon-badge{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.badge-beta{background:#D85A30}
+.badge-alpha{background:#1D9E75}
+.badge-gamma{background:#5F5E5A}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:16px 0 12px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0;padding:12px;background:var(--color-background-tertiary);border-radius:var(--border-radius-md);font-size:12px}
+.legend-item{display:flex;align-items:center;gap:6px}
+</style>
+
+<div class="wrap">
+  <div class="legend">
+    <div class="legend-item"><span class="icon-badge badge-beta"></span> Beta 溶血（完全溶血）</div>
+    <div class="legend-item"><span class="icon-badge badge-alpha"></span> Alpha 溶血（不完全溶血）</div>
+    <div class="legend-item"><span class="icon-badge badge-gamma"></span> Gamma 溶血（無溶血）</div>
+  </div>
+
+  <div class="tab-group">
+    <div class="tab active" onclick="switchTab(event, 'beta')">β 溶血</div>
+    <div class="tab" onclick="switchTab(event, 'alpha')">α 溶血</div>
+    <div class="tab" onclick="switchTab(event, 'gamma')">γ 溶血</div>
+  </div>
+
+  <!-- ════ BETA HEMOLYSIS ════ -->
+  <div id="beta" class="tab-content active">
+    <div class="section-title">完全溶血菌（β-hemolytic）</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px">紅血球完全裂解，培養基呈現清澈透明，無色暈圈</p>
+
+    <div class="bacteria-grid">
+      <!-- Streptococcus pyogenes -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>化膿性鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或鏈狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">分組</span><span class="property-val">A 群（GAS）</span></div>
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">SLS, SLO</span></div>
+          <div class="bacteria-property"><span class="property-key">BAG 培養</span><span class="property-val">Bacitracin 敏感</span></div>
+          <div class="clinical-note">⚕️ 喉嚨炎、膿皮症、猩紅熱、壞死性筋膜炎、風溼熱</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus agalactiae -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>無乳鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或鏈狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">分組</span><span class="property-val">B 群（GBS）</span></div>
+          <div class="bacteria-property"><span class="property-key">壞死</span><span class="property-val">引發新生兒菌血症</span></div>
+          <div class="bacteria-property"><span class="property-key">CAMP test</span><span class="property-val">陽性</span></div>
+          <div class="clinical-note">⚕️ 新生兒敗血症、腦膜炎；妊娠期陰道定殖</div>
+        </div>
+      </div>
+
+      <!-- Staphylococcus aureus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>金黃色葡萄球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，葡萄串狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">α、β、γ toxin</span></div>
+          <div class="bacteria-property"><span class="property-key">催化酶</span><span class="property-val">Coagulase(+)</span></div>
+          <div class="bacteria-property"><span class="property-key">變異</span><span class="property-val">MRSA 對 β-lactam 無效</span></div>
+          <div class="clinical-note">⚕️ 皮膚感染、菌血症、肺炎、食物中毒、心內膜炎</div>
+        </div>
+      </div>
+
+      <!-- Vibrio cholerae -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>霍亂弧菌</div>
+          <div class="bacteria-gram">Gram(−) curved rod，氧化酶(+)</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">完全</span></div>
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">Cholera enterotoxin</span></div>
+          <div class="bacteria-property"><span class="property-key">TCBS</span><span class="property-val">黃色菌落</span></div>
+          <div class="clinical-note">⚕️ 水樣腹瀉、脫水、電解質喪失、高死亡率（無補液）</div>
+        </div>
+      </div>
+
+      <!-- Listeria monocytogenes -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>單核增多性李斯特菌</div>
+          <div class="bacteria-gram">Gram(+) rod，小，易與球菌混淆</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">運動</span><span class="property-val">室溫滾轉運動</span></div>
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">Listeriolysin O</span></div>
+          <div class="bacteria-property"><span class="property-key">易感族群</span><span class="property-val">孕婦、免疫低下</span></div>
+          <div class="clinical-note">⚕️ 新生兒敗血症、腦膜炎、妊娠期流產；Ampicillin 敏感</div>
+        </div>
+      </div>
+
+      <!-- Bacillus cereus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>蠟樣芽孢桿菌</div>
+          <div class="bacteria-gram">Gram(+) rod，有莢膜、芽孢</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">多種腸毒素</span></div>
+          <div class="bacteria-property"><span class="property-key">來源</span><span class="property-val">食物（尤其米飯）</span></div>
+          <div class="bacteria-property"><span class="property-key">孢子</span><span class="property-val">耐熱</span></div>
+          <div class="clinical-note">⚕️ 食物中毒（腹瀉或嘔吐型）；偶發敗血症</div>
+        </div>
+      </div>
+
+      <!-- Clostridium perfringens -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>產氣莢膜梭菌</div>
+          <div class="bacteria-gram">Gram(+) rod，短、厚、有莢膜</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">α-toxin（磷脂酶 C）</span></div>
+          <div class="bacteria-property"><span class="property-key">厭氧</span><span class="property-val">必須厭氧</span></div>
+          <div class="bacteria-property"><span class="property-key">碳水化合物</span><span class="property-val">Sorbitol 不發酵</span></div>
+          <div class="clinical-note">⚕️ Gas gangrene（創傷）、食物中毒；肌肉壞死極快</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus pyogenes Group -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>β-溶血鏈球菌（其他）</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或鏈狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">分組</span><span class="property-val">C 群、G 群、F 群 等</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">通常人畜共通或動物相關</span></div>
+          <div class="bacteria-property"><span class="property-key">頻率</span><span class="property-val">少見於人類疾病</span></div>
+          <div class="clinical-note">⚕️ 罕見致病菌，通常在特定接觸後分離</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ALPHA HEMOLYSIS ════ -->
+  <div id="alpha" class="tab-content">
+    <div class="section-title">不完全溶血菌（α-hemolytic，綠色變色）</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px">紅血球部分氧化，產生綠色或墨綠色暈圈</p>
+
+    <div class="bacteria-grid">
+      <!-- Streptococcus pneumoniae -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>肺炎鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對（lancet shape）</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">莢膜</span><span class="property-val">99 種血清型</span></div>
+          <div class="bacteria-property"><span class="property-key">Optochin</span><span class="property-val">敏感</span></div>
+          <div class="bacteria-property"><span class="property-key">膽鹽</span><span class="property-val">可溶（bile solubility）</span></div>
+          <div class="clinical-note">⚕️ 社區型肺炎首要原因、腦膜炎、敗血症、耳炎、菌血症</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus viridans -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>草綠色鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或鏈狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">分類</span><span class="property-val">S. sanguis, S. mutans 等</span></div>
+          <div class="bacteria-property"><span class="property-key">位置</span><span class="property-val">口腔正常菌群</span></div>
+          <div class="bacteria-property"><span class="property-key">Optochin</span><span class="property-val">抗性</span></div>
+          <div class="clinical-note">⚕️ 亞急性心內膜炎主要病原；牙科操作後菌血症</div>
+        </div>
+      </div>
+
+      <!-- Enterococcus faecalis (α) -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>糞腸球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或短鏈</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">α 或 γ</span></div>
+          <div class="bacteria-property"><span class="property-key">PYR test</span><span class="property-val">陽性</span></div>
+          <div class="bacteria-property"><span class="property-key">耐受</span><span class="property-val">耐高溫、鹽、膽</span></div>
+          <div class="clinical-note">⚕️ 泌尿道感染、心內膜炎；Ampicillin 可能無效</div>
+        </div>
+      </div>
+
+      <!-- Lactobacillus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>乳酸菌</div>
+          <div class="bacteria-gram">Gram(+) rod，成對或鏈狀</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">位置</span><span class="property-val">陰道正常菌群</span></div>
+          <div class="bacteria-property"><span class="property-key">代謝</span><span class="property-val">同型或異型乳酸發酵</span></div>
+          <div class="bacteria-property"><span class="property-key">致病</span><span class="property-val">極少見</span></div>
+          <div class="clinical-note">⚕️ 正常菌群；偶發血培養污染；益生菌應用</div>
+        </div>
+      </div>
+
+      <!-- Abiotrophia -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>營養缺陷型鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，小，需要補充維生素</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">營養</span><span class="property-val">依賴鄰近 Staph 菌落（衛星現象）</span></div>
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">α</span></div>
+          <div class="bacteria-property"><span class="property-key">分離</span><span class="property-val">血培養較困難</span></div>
+          <div class="clinical-note">⚕️ 心內膜炎、菌血症；血培養需要特殊培養基</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus bovis -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-alpha"></span>牛鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或短鏈</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">α 或 γ</span></div>
+          <div class="bacteria-property"><span class="property-key">CAMP</span><span class="property-val">陰性（區別 GBS）</span></div>
+          <div class="bacteria-property"><span class="property-key">病原</span><span class="property-val">動物相關</span></div>
+          <div class="clinical-note">⚕️ 心內膜炎、結腸癌相關；提示腸癌篩檢</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ GAMMA HEMOLYSIS ════ -->
+  <div id="gamma" class="tab-content">
+    <div class="section-title">無溶血菌（γ-hemolytic，無變色）</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px">培養基顏色不變，無暈圈，紅血球未受影響</p>
+
+    <div class="bacteria-grid">
+      <!-- Enterococcus (some) -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>腸球菌（多數株）</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或短鏈</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ 最常見</span></div>
+          <div class="bacteria-property"><span class="property-key">種</span><span class="property-val">E. faecalis, E. faecium 等</span></div>
+          <div class="bacteria-property"><span class="property-key">耐受</span><span class="property-val">耐膽、高 pH、鹽</span></div>
+          <div class="clinical-note">⚕️ 泌尿道感染、腹腔感染、心內膜炎；多重抗藥（E. faecium）</div>
+        </div>
+      </div>
+
+      <!-- Leuconostoc -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>亮紅紅球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對、鏈狀或叢聚</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">代謝</span><span class="property-val">異型乳酸發酵</span></div>
+          <div class="bacteria-property"><span class="property-key">環境</span><span class="property-val">食物、飲料、發酵食物</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">極少見</span></div>
+          <div class="clinical-note">⚕️ 罕見致病菌；可能是菌血症污染株</div>
+        </div>
+      </div>
+
+      <!-- Pediococcus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>片球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或四分體</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">代謝</span><span class="property-val">同型乳酸發酵</span></div>
+          <div class="bacteria-property"><span class="property-key">來源</span><span class="property-val">食物發酵、釀造</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">極罕見</span></div>
+          <div class="clinical-note">⚕️ 發酵食品中常見；臨床分離極罕見</div>
+        </div>
+      </div>
+
+      <!-- Aerococcus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>氣球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，四分體或成對</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ</span></div>
+          <div class="bacteria-property"><span class="property-key">需氧</span><span class="property-val">兼性厭氧</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">罕見致病</span></div>
+          <div class="clinical-note">⚕️ 泌尿道感染、心內膜炎；易誤認為腸球菌</div>
+        </div>
+      </div>
+
+      <!-- Gemella -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>雙球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對（Gram stain 易陽性轉陰性）</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">形態</span><span class="property-val">易變性</span></div>
+          <div class="bacteria-property"><span class="property-key">位置</span><span class="property-val">口腔正常菌群</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">罕見</span></div>
+          <div class="clinical-note">⚕️ 心內膜炎、菌血症；易被漏診或誤診</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus salivarius -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>唾液鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或短鏈</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">位置</span><span class="property-val">口腔正常菌群</span></div>
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ</span></div>
+          <div class="bacteria-property"><span class="property-key">致病</span><span class="property-val">極少見</span></div>
+          <div class="clinical-note">⚕️ 正常菌群；偶發污染或短期菌血症</div>
+        </div>
+      </div>
+
+      <!-- Streptococcus thermophilus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>嗜熱鏈球菌</div>
+          <div class="bacteria-gram">Gram(+) cocci，成對或短鏈</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">來源</span><span class="property-val">乳製品發酵（優格）</span></div>
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ</span></div>
+          <div class="bacteria-property"><span class="property-key">臨床</span><span class="property-val">益生菌，無致病</span></div>
+          <div class="clinical-note">⚕️ 使用於發酵乳製品；安全，無病原性</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:24px">Gram(−) 菌的溶血特性</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px">Gram(−) 菌通常不在血液瓊脂上呈現明顯溶血；以下列舉部分有溶血活性的菌種</p>
+
+    <div class="bacteria-grid">
+      <!-- Vibrio cholerae (listed again for completeness) -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>霍亂弧菌</div>
+          <div class="bacteria-gram">Gram(−) curved rod，氧化酶(+)，厭氧不生長</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">β（完全）</span></div>
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">Enterotoxin CT</span></div>
+          <div class="bacteria-property"><span class="property-key">O1/O139</span><span class="property-val">流行菌株</span></div>
+          <div class="clinical-note">⚕️ 水樣腹瀉、脫水、電解質失衡；傳播水源</div>
+        </div>
+      </div>
+
+      <!-- Vibrio vulnificus -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-beta"></span>創傷弧菌</div>
+          <div class="bacteria-gram">Gram(−) curved rod，海鮮中常見</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">β</span></div>
+          <div class="bacteria-property"><span class="property-key">危險群</span><span class="property-val">肝病患、免疫低下</span></div>
+          <div class="bacteria-property"><span class="property-key">來源</span><span class="property-val">海水、貝類</span></div>
+          <div class="clinical-note">⚕️ 傷口感染、敗血症；高死亡率</div>
+        </div>
+      </div>
+
+      <!-- Haemophilus influenzae -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>流感嗜血桿菌</div>
+          <div class="bacteria-gram">Gram(−) coccobacillus，需 X、V factor</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ（血液瓊脂上無溶血）</span></div>
+          <div class="bacteria-property"><span class="property-key">培養基</span><span class="property-val">Chocolate agar 必需</span></div>
+          <div class="bacteria-property"><span class="property-key">疫苗</span><span class="property-val">Hib conjugate vaccine</span></div>
+          <div class="clinical-note">⚕️ 上呼吸道感染、肺炎、腦膜炎（Hib）；常見兒童病原</div>
+        </div>
+      </div>
+
+      <!-- Neisseria meningitidis -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>腦膜炎雙球菌</div>
+          <div class="bacteria-gram">Gram(−) diplococcus（腎形），需 V factor</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ</span></div>
+          <div class="bacteria-property"><span class="property-key">培養基</span><span class="property-val">Chocolate agar + selective media（Thayer-Martin）</span></div>
+          <div class="bacteria-property"><span class="property-key">莢膜</span><span class="property-val">13 種血清群</span></div>
+          <div class="clinical-note">⚕️ 腦膜炎、敗血症、流行性腦脊髓膜炎；疫苗覆蓋群</div>
+        </div>
+      </div>
+
+      <!-- Neisseria gonorrhoeae -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>淋病雙球菌</div>
+          <div class="bacteria-gram">Gram(−) diplococcus（腎形），需 V factor</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ</span></div>
+          <div class="bacteria-property"><span class="property-key">培養基</span><span class="property-val">Chocolate agar + Thayer-Martin</span></div>
+          <div class="bacteria-property"><span class="property-key">感染部位</span><span class="property-val">尿道、宮頸、直腸、咽喉</span></div>
+          <div class="clinical-note">⚕️ 性傳染病、尿道炎、宮頸炎；多重抗藥菌株增加</div>
+        </div>
+      </div>
+
+      <!-- E. coli (most strains) -->
+      <div class="bacteria-card">
+        <div class="bacteria-card-head">
+          <div class="bacteria-name"><span class="icon-badge badge-gamma"></span>大腸桿菌</div>
+          <div class="bacteria-gram">Gram(−) rod，兼性厭氧</div>
+        </div>
+        <div class="bacteria-body">
+          <div class="bacteria-property"><span class="property-key">溶血</span><span class="property-val">γ（多數株）或 α（EHEC）</span></div>
+          <div class="bacteria-property"><span class="property-key">毒素</span><span class="property-val">Shiga toxin（O157:H7）</span></div>
+          <div class="bacteria-property"><span class="property-key">來源</span><span class="property-val">腸道菌群</span></div>
+          <div class="clinical-note">⚕️ 泌尿道感染、腹瀉、敗血症；多重抗藥株（ESBL+）增加</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(e, tabId) {
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(t => t.classList.remove('active'));
+  contents.forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+</script>
